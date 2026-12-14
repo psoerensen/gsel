@@ -2,20 +2,17 @@
 
 ## Git workflow
 
-Use the primary checkout on `main` unless the user explicitly asks otherwise.
-Do not create or switch branches or worktrees, including temporary ones,
-without explicit user approval. If the checkout is unexpectedly on another
-branch, report its actual name and preserve all edits before resolving it
-with the user.
+Use the primary `main` checkout. Check path, branch, HEAD, index and
+worktree before Git changes. Report an unexpected branch and preserve all
+edits. Branch or worktree creation and switching, commits and pushes require
+explicit approval. After Git operations, report the branch, remaining edits
+and synchronization with GitHub.
 
-Before changing Git state, check the checkout path, branch and uncommitted
-edits. Preserve existing edits. Commit and push only when the user explicitly
-requests those actions.
+## Cross-repository development
 
-After Git operations, report the actual branch name, whether uncommitted
-changes remain, and whether the branch is synchronized with GitHub. Do not
-use vague wording such as "your current branch" without naming it. Distinguish
-local commits from changes that have been pushed.
+For cross-repository development, read the local [Gfactory agent overview](../gfactory/docs/agent-overview.md)
+and the applicable `AGENTS.md` in each affected owner repository before editing
+that repository.
 
 Read docs/README.md and the relevant scientific contract before implementation.
 These foundations export no scientific APIs. Preserve that status until a
@@ -25,20 +22,16 @@ biological simulation; estimation packages own fitting and genetic evaluation.
 No umbrella dependency, vendored native backend, private header or course build
 dependency. Use installed public interfaces when adding justified adapters.
 
-Run tools/build/qualify.R from the package root for source build, isolated install
-and R CMD check. Keep caches and unrelated changes. Never commit build, check,
-installation, log, website output or benchmark artifacts. Edit roxygen sources
-and regenerate help with roxygen2; do not hand-edit generated Rd. Tests should
-be small, deterministic and tied to executable behavior. Broad qualification
-and benchmarks require explicit authorization.
+Follow the [maintained development workflow](docs/development.md). Use focused
+deterministic checks and the isolated source-tarball workflow when qualification
+is authorized. Keep caches and unrelated changes, and keep generated output
+out of commits. Edit roxygen sources and regenerate Rd with roxygen2. Broad
+qualification and benchmarks require explicit authorization.
 
-Follow [website/README.md](https://github.com/psoerensen/gsel/blob/main/website/README.md). Use the RStudio project and
-`pkgdown::build_site(examples = FALSE, install = FALSE)` from the package root.
-Output stays in ignored website/_site; docs/man remain authoritative. Website
-builds must not execute scientific examples, benchmarks or biological downloads.
-Website-only article include chunks may read local public Markdown. No private
-repository is required. Commit and push require explicit instructions. The user has authorized automatic
-website deployment on pushes to main; retain the manual workflow option.
+Follow the [website workflow](website/README.md). Keep generated output in
+`website/_site` and use authoritative public Markdown and Rd. Rendering stays
+display-only, with examples and downloads disabled. Retain the approved
+automatic deployment on pushes to `main` and the manual workflow.
 
 Tutorials are base-R reference calculations, not scientific package APIs.
 Keep docs/tutorials code blocks aligned with inst/examples and retain explicit

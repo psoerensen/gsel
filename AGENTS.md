@@ -53,3 +53,16 @@ assumptions. The authorized tutorial checks and manual figure reproduction in
 website/README.md may execute these tiny examples; website rendering remains
 display-only. Intentional SVG tutorial figures are documentation source assets,
 not generated site output. Course repositories remain separate.
+
+## Research priorities
+
+Before substantial methodological work consult the Gfactory master research
+roadmap (gfactory/docs/research-roadmap.md). Check the active priority,
+evidence, dependencies and remaining objectives. Reuse ecosystem capabilities.
+Keep one primary investigation. Parallel work is limited to compatible subtasks
+or independent maintenance. Preserve ongoing work, history and replay evidence.
+Log ideas in the backlog. Evaluate and close the priority before advancing.
+Use main by default. Additional branches or worktrees require explicit approval.
+Make coherent commits and pushes at verified milestones when authorized.
+Keep gact independent and preserve the gminer coordinator and drones.
+Unrelated development continues under local rules.
